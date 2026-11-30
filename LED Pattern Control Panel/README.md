@@ -155,6 +155,7 @@ LED Pattern Control Panel/
 │   ├── architecture.svg
 │   └── input-flow.svg
 ├── logs/
+│   └── device-monitor-261128-202302.log
 ├── src/
 │   └── main.cpp
 ├── platformio.ini
