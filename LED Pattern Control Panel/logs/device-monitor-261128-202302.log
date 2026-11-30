@@ -1,0 +1,220 @@
+0x1 (POWERON),boot:0x8 (SPI_FAST_FLASH_BOOT)
+SPIWP:0xee
+Octal Flash Mode Enabled
+For OPI Flash, Use Default Flash Boot Mode
+mode:SLOW_RD, clock div:1
+load:0x3fce3808,len:0x41c
+load:0x403c9700,len:0x9a8
+load:0x403cc700,len:0x28d0
+entry 0x403c98b8
+LED Control Panel Ready
+Speed interval: 1000
+Speed interval: 968
+Speed interval: 1000
+Speed interval: 967
+Speed interval: 1000
+Speed interval: 970
+Speed interval: 1000
+Speed interval: 965
+Speed interval: 1000
+Speed interval: 962
+Speed interval: 1000
+Speed interval: 968
+Speed interval: 1000
+Speed interval: 964
+Speed interval: 1000
+Speed interval: 965
+Speed interval: 1000
+Speed interval: 964
+Speed interval: 1000
+Speed interval: 966
+Speed interval: 1000
+Speed interval: 968
+Speed interval: 1000
+Speed interval: 971
+Speed interval: 1000
+Speed interval: 970
+Speed interval: 1000
+Speed interval: 968
+Speed interval: 1000
+Speed interval: 974
+Speed interval: 1000
+Speed interval: 974
+Speed interval: 1000
+Speed interval: 967
+Speed interval: 1000
+Speed interval: 970
+Speed interval: 1000
+Speed interval: 967
+Speed interval: 1000
+Speed interval: 964
+Speed interval: 1000
+Speed interval: 973
+Speed interval: 999
+Speed interval: 980
+Speed interval: 1000
+Speed interval: 981
+Speed interval: 1000
+Speed interval: 983
+Speed interval: 999
+Speed interval: 980
+Speed interval: 999
+Speed interval: 982
+Speed interval: 998
+Speed interval: 984
+Speed interval: 998
+Speed interval: 985
+Speed interval: 1000
+Speed interval: 985
+Speed interval: 1000
+Speed interval: 987
+Speed interval: 1000
+Speed interval: 989
+Speed interval: 1000
+Speed interval: 989
+Speed interval: 1000
+Speed interval: 988
+Speed interval: 1000
+Speed interval: 979
+Speed interval: 1000
+Speed interval: 974
+Speed interval: 1000
+Speed interval: 974
+Speed interval: 1000
+Speed interval: 980
+Speed interval: 1000
+Speed interval: 966
+Speed interval: 1000
+Speed interval: 954
+Speed interval: 1000
+Speed interval: 100
+Pattern: 2
+Pattern: 3
+Speed interval: 166
+Speed interval: 221
+Speed interval: 252
+Speed interval: 280
+Speed interval: 313
+Speed interval: 334
+Speed interval: 360
+Speed interval: 388
+Speed interval: 429
+Speed interval: 462
+Speed interval: 478
+Speed interval: 495
+Speed interval: 514
+Speed interval: 526
+Speed interval: 541
+Speed interval: 568
+Speed interval: 584
+Speed interval: 573
+Speed interval: 560
+Speed interval: 482
+Speed interval: 398
+Speed interval: 342
+Speed interval: 330
+Speed interval: 320
+Speed interval: 305
+Speed interval: 252
+Speed interval: 212
+Speed interval: 202
+Speed interval: 184
+Speed interval: 139
+Speed interval: 100
+Speed interval: 135
+Speed interval: 224
+Speed interval: 253
+Speed interval: 266
+Speed interval: 280
+Speed interval: 295
+Speed interval: 320
+Speed interval: 362
+Speed interval: 396
+Speed interval: 446
+Speed interval: 489
+Speed interval: 510
+Speed interval: 521
+Speed interval: 531
+Speed interval: 541
+Speed interval: 560
+Speed interval: 573
+Speed interval: 530
+Speed interval: 439
+Speed interval: 383
+Speed interval: 360
+Speed interval: 348
+Pattern: 1
+Pattern: 2
+Speed interval: 100
+Speed interval: 348
+Speed interval: 335
+LED STARTED
+Pattern: 3
+Pattern: 1
+Pattern: 2
+Pattern: 3
+Pattern: 1
+Speed interval: 350
+Speed interval: 372
+Speed interval: 406
+Speed interval: 442
+Speed interval: 460
+Speed interval: 470
+Speed interval: 482
+Speed interval: 495
+Speed interval: 508
+Speed interval: 521
+Speed interval: 535
+Speed interval: 548
+Speed interval: 584
+Speed interval: 574
+Speed interval: 562
+Speed interval: 580
+Speed interval: 594
+Speed interval: 690
+Speed interval: 784
+Speed interval: 797
+Speed interval: 823
+Speed interval: 848
+Speed interval: 867
+Speed interval: 890
+Speed interval: 911
+Speed interval: 931
+Speed interval: 944
+Speed interval: 961
+Speed interval: 989
+Speed interval: 1000
+Speed interval: 964
+Speed interval: 934
+Speed interval: 918
+Speed interval: 907
+Speed interval: 894
+Speed interval: 883
+Speed interval: 871
+Speed interval: 852
+Speed interval: 833
+Speed interval: 816
+Speed interval: 794
+Speed interval: 742
+Speed interval: 719
+Speed interval: 693
+Speed interval: 669
+Speed interval: 640
+Speed interval: 624
+Speed interval: 607
+Speed interval: 574
+Speed interval: 555
+Speed interval: 461
+Speed interval: 407
+Speed interval: 368
+Speed interval: 323
+Speed interval: 270
+Speed interval: 230
+Speed interval: 218
+Speed interval: 196
+Speed interval: 185
+Speed interval: 175
+Speed interval: 162
+Pattern: 2
+Pattern: 3
+Pattern: 1
