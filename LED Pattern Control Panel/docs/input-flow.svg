@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650">
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+ <style>
+ .title{font:700 30px Arial,sans-serif;fill:#0f172a}.head{font:700 20px Arial,sans-serif;fill:#0f172a}.txt{font:16px Arial,sans-serif;fill:#1e293b}.small{font:14px Arial,sans-serif;fill:#475569}
+ .line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+ .blue{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.green{fill:#dcfce7;stroke:#16a34a;stroke-width:2}.amber{fill:#fef3c7;stroke:#d97706;stroke-width:2}.gray{fill:#f1f5f9;stroke:#64748b;stroke-width:2}
+ </style>
+</defs>
+<rect width="1400" height="650" fill="#fff"/>
+<text x="700" y="50" text-anchor="middle" class="title">Input Processing and Queue Message Flow</text>
+<text x="45" y="105" class="head">Button path</text>
+<rect x="45" y="135" width="245" height="115" rx="16" class="blue"/>
+<text x="167" y="177" text-anchor="middle" class="head">Button · GPIO 15</text><text x="167" y="210" text-anchor="middle" class="txt">INPUT_PULLUP</text>
+<rect x="365" y="135" width="275" height="115" rx="16" class="green"/>
+<text x="502" y="177" text-anchor="middle" class="head">Debounce</text><text x="502" y="210" text-anchor="middle" class="txt">30 ms stable-state check</text>
+<rect x="720" y="105" width="260" height="105" rx="16" class="amber"/>
+<text x="850" y="148" text-anchor="middle" class="head">Short press</text><text x="850" y="180" text-anchor="middle" class="txt">NEXT_PATTERN</text>
+<rect x="720" y="245" width="260" height="105" rx="16" class="amber"/>
+<text x="850" y="288" text-anchor="middle" class="head">Long press</text><text x="850" y="320" text-anchor="middle" class="txt">≥ 700 ms · TOGGLE_RUN</text>
+<rect x="1070" y="165" width="280" height="120" rx="16" class="gray"/>
+<text x="1210" y="210" text-anchor="middle" class="head">commandQueue</text><text x="1210" y="245" text-anchor="middle" class="txt">Task_LED receives command</text>
+<path d="M290 192 H365" class="line"/><path d="M640 192 H680 V158 H720" class="line"/><path d="M640 192 H680 V297 H720" class="line"/><path d="M980 158 H1025 V225 H1070" class="line"/><path d="M980 297 H1025 V225 H1070" class="line"/>
+<text x="45" y="410" class="head">Potentiometer path</text>
+<rect x="45" y="440" width="245" height="115" rx="16" class="blue"/>
+<text x="167" y="480" text-anchor="middle" class="head">Potentiometer</text><text x="167" y="515" text-anchor="middle" class="txt">GPIO 4 · 12-bit ADC</text>
+<rect x="365" y="440" width="275" height="115" rx="16" class="green"/>
+<text x="502" y="480" text-anchor="middle" class="head">Scale ADC reading</text><text x="502" y="515" text-anchor="middle" class="txt">0–4095 → 1000–100 ms</text>
+<rect x="720" y="440" width="260" height="115" rx="16" class="amber"/>
+<text x="850" y="480" text-anchor="middle" class="head">Filter updates</text><text x="850" y="515" text-anchor="middle" class="txt">Read every 50 ms; send if</text><text x="850" y="538" text-anchor="middle" class="txt">change is at least 10 ms</text>
+<rect x="1070" y="440" width="280" height="115" rx="16" class="gray"/>
+<text x="1210" y="480" text-anchor="middle" class="head">speedQueue</text><text x="1210" y="515" text-anchor="middle" class="txt">Length 1 · overwrite old value</text>
+<path d="M290 498 H365" class="line"/><path d="M640 498 H720" class="line"/><path d="M980 498 H1070" class="line"/>
+<text x="700" y="610" text-anchor="middle" class="small">Task_Input polls every 10 ms and communicates with Task_LED through FreeRTOS queues.</text>
+</svg>
