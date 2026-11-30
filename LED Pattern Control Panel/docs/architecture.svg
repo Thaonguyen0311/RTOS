@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="760" viewBox="0 0 1400 760">
+<defs>
+ <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker>
+ <style>
+ .title{font:700 30px Arial,sans-serif;fill:#0f172a}.sub{font:16px Arial,sans-serif;fill:#475569}
+ .h{font:700 21px Arial,sans-serif;fill:#0f172a}.t{font:16px Arial,sans-serif;fill:#1e293b}
+ .small{font:14px Arial,sans-serif;fill:#475569}.line{stroke:#475569;stroke-width:2.5;fill:none;marker-end:url(#arrow)}
+ .input{fill:#dbeafe;stroke:#2563eb;stroke-width:2}.task{fill:#dcfce7;stroke:#16a34a;stroke-width:2}
+ .queue{fill:#fef3c7;stroke:#d97706;stroke-width:2}.output{fill:#ede9fe;stroke:#7c3aed;stroke-width:2}.neutral{fill:#f1f5f9;stroke:#64748b;stroke-width:2}
+ </style>
+</defs>
+<rect width="1400" height="760" fill="#ffffff"/>
+<text x="700" y="52" text-anchor="middle" class="title">LED Pattern Control Panel — FreeRTOS Architecture</text>
+<text x="700" y="82" text-anchor="middle" class="sub">ESP32-S3 · Arduino framework · two application tasks · queue-based communication</text>
+<rect x="50" y="145" width="250" height="155" rx="18" class="input"/>
+<text x="175" y="182" text-anchor="middle" class="h">Physical inputs</text>
+<text x="175" y="220" text-anchor="middle" class="t">Push button · GPIO 15</text>
+<text x="175" y="250" text-anchor="middle" class="t">Potentiometer · GPIO 4</text>
+<text x="175" y="278" text-anchor="middle" class="small">INPUT_PULLUP · 12-bit ADC</text>
+<rect x="390" y="145" width="290" height="155" rx="18" class="task"/>
+<text x="535" y="182" text-anchor="middle" class="h">Task_Input</text>
+<text x="535" y="220" text-anchor="middle" class="t">Priority 3</text>
+<text x="535" y="250" text-anchor="middle" class="t">Button debounce + press logic</text>
+<text x="535" y="278" text-anchor="middle" class="t">Potentiometer sampling</text>
+<rect x="765" y="125" width="245" height="92" rx="16" class="queue"/>
+<text x="887" y="160" text-anchor="middle" class="h">commandQueue</text>
+<text x="887" y="190" text-anchor="middle" class="t">8 × CommandType</text>
+<rect x="765" y="240" width="245" height="92" rx="16" class="queue"/>
+<text x="887" y="275" text-anchor="middle" class="h">speedQueue</text>
+<text x="887" y="305" text-anchor="middle" class="t">1 × int · latest value</text>
+<rect x="1080" y="145" width="270" height="187" rx="18" class="task"/>
+<text x="1215" y="182" text-anchor="middle" class="h">Task_LED</text>
+<text x="1215" y="220" text-anchor="middle" class="t">Priority 2</text>
+<text x="1215" y="250" text-anchor="middle" class="t">Consumes both queues</text>
+<text x="1215" y="280" text-anchor="middle" class="t">Owns pattern + run state</text>
+<text x="1215" y="308" text-anchor="middle" class="t">Controls LED timing</text>
+<path d="M300 220 H390" class="line"/>
+<path d="M680 190 H765" class="line"/>
+<text x="722" y="175" text-anchor="middle" class="small">button events</text>
+<path d="M680 260 H735 V286 H765" class="line"/>
+<text x="722" y="250" text-anchor="middle" class="small">speed updates</text>
+<path d="M1010 170 H1080" class="line"/>
+<path d="M1010 286 H1080" class="line"/>
+<rect x="1080" y="420" width="270" height="125" rx="18" class="output"/>
+<text x="1215" y="462" text-anchor="middle" class="h">LED outputs</text>
+<text x="1215" y="500" text-anchor="middle" class="t">LED1 · GPIO 5</text>
+<text x="1215" y="525" text-anchor="middle" class="t">LED2 · GPIO 6 · LED3 · GPIO 7</text>
+<path d="M1215 332 V420" class="line"/>
+<rect x="390" y="420" width="290" height="125" rx="18" class="neutral"/>
+<text x="535" y="462" text-anchor="middle" class="h">FreeRTOS scheduler</text>
+<text x="535" y="500" text-anchor="middle" class="t">Schedules both tasks</text>
+<text x="535" y="525" text-anchor="middle" class="small">Input priority 3 · LED priority 2</text>
+<path d="M535 420 V350 H535 V300" class="line"/>
+<path d="M680 482 H820 V332" class="line"/>
+<text x="700" y="464" class="small">task execution</text>
+<rect x="50" y="610" width="1300" height="92" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="80" y="648" class="h">Design principle</text>
+<text x="80" y="680" class="t">Input handling is separated from LED control. Tasks exchange small messages through queues; Task_LED is the sole owner of LED pattern state and output pins.</text>
+</svg>
