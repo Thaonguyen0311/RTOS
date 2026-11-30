@@ -4,6 +4,14 @@ A small real-time LED controller built with **FreeRTOS on the ESP32-S3**. The pr
 
 The user can select between three LED patterns, start or stop the animation with a push button, and adjust its speed with a potentiometer.
 
+## Demo
+
+Watch the LED Pattern Control Panel running on the ESP32-S3:
+
+<video src="logs/LED_Pattern_Control.mp4" controls width="100%">
+  Your browser does not support embedded videos. [Watch the demo](logs/LED_Pattern_Control.mp4).
+</video>
+
 ## Features
 
 - **Three LED patterns:** running light, alternating LEDs, and all-LED blinking.
@@ -155,6 +163,7 @@ LED Pattern Control Panel/
 │   ├── architecture.svg
 │   └── input-flow.svg
 ├── logs/
+│   ├── LED_Pattern_Control.mp4
 │   └── device-monitor-261128-202302.log
 ├── src/
 │   └── main.cpp
