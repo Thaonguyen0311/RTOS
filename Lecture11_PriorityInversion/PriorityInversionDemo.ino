@@ -50,15 +50,13 @@ void mediumPriorityTask(void *parameter) {
 
 void highPriorityTask(void *parameter) {
   (void)parameter;
-  if (xSemaphoreTake(lowOwnsResource, portMAX_DELAY) == pdTRUE) {
-    Serial.println("HIGH: low task owns resource; requesting it now");
-    const TickType_t waitStart = xTaskGetTickCount();
-    xSemaphoreTake(sharedResource, portMAX_DELAY);
-    const TickType_t waited = xTaskGetTickCount() - waitStart;
-    Serial.printf("HIGH: acquired resource after %lu ms\n",
-                  static_cast<unsigned long>(waited * portTICK_PERIOD_MS));
-    xSemaphoreGive(sharedResource);
-  }
+  Serial.println("HIGH: requesting the resource held by LOW");
+  const TickType_t waitStart = xTaskGetTickCount();
+  xSemaphoreTake(sharedResource, portMAX_DELAY);
+  const TickType_t waited = xTaskGetTickCount() - waitStart;
+  Serial.printf("HIGH: acquired resource after %lu ms\n",
+                static_cast<unsigned long>(waited * portTICK_PERIOD_MS));
+  xSemaphoreGive(sharedResource);
   vTaskDelete(nullptr);
 }
 
@@ -81,10 +79,16 @@ void setup() {
     return;
   }
 
-  // Create low task first so it can acquire the resource before HIGH requests it.
+  // Start LOW first and wait until it definitely owns the shared resource.
   if (xTaskCreatePinnedToCore(lowPriorityTask, "LOW", 3072, nullptr, 1,
-                              &lowTaskHandle, 0) != pdPASS ||
-      xTaskCreatePinnedToCore(mediumPriorityTask, "MEDIUM", 2048, nullptr, 2,
+                              &lowTaskHandle, 0) != pdPASS) {
+    Serial.println("ERROR: low task creation failed");
+    return;
+  }
+  xSemaphoreTake(lowOwnsResource, portMAX_DELAY);
+
+  // MEDIUM can now compete; HIGH will block on the resource owned by LOW.
+  if (xTaskCreatePinnedToCore(mediumPriorityTask, "MEDIUM", 2048, nullptr, 2,
                               nullptr, 0) != pdPASS ||
       xTaskCreatePinnedToCore(highPriorityTask, "HIGH", 3072, nullptr, 3,
                               nullptr, 0) != pdPASS) {
