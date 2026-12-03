@@ -45,7 +45,7 @@ void producerTask(void *arg) {
 
       // Publish the newly written item.
       xSemaphoreGive(filledSlots);
-      Serial.printf("Produced: %d\\n", value);
+      Serial.printf("Produced: %d\n", value);
     }
     vTaskDelay(pdMS_TO_TICKS(500));
   }
@@ -64,7 +64,7 @@ void consumerTask(void *arg) {
 
       // Release one slot for the next producer write.
       xSemaphoreGive(emptySlots);
-      Serial.printf("Consumed: %d\\n", value);
+      Serial.printf("Consumed: %d\n", value);
     }
     vTaskDelay(pdMS_TO_TICKS(800));
   }
