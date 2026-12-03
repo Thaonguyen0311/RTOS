@@ -225,7 +225,7 @@ A local variable in `setup()` has a lifetime that ends when `setup()` returns. I
 
 Using a mutex to coordinate a parameter's lifetime is unusual. This example also depends on task priority and scheduling behavior, making the synchronization fragile.
 
-A better design would use a parameter whose lifetime is guaranteed, such
+A better design would use a parameter whose lifetime is guaranteed, such as a static/global configuration structure or a dynamically allocated context object whose ownership and cleanup are explicit. For a small integer parameter, passing the value through an integer-sized task argument can also avoid sharing a pointer to a short-lived local variable. In either case, the design should not depend on scheduler timing to keep a local variable alive.
 
 <img width="650" height="200" alt="image" src="https://github.com/user-attachments/assets/113d3fee-f82e-42bc-89e5-d88e1469d7af" />
 
