@@ -7,7 +7,7 @@ Separate data acquisition and data processing across the two ESP32-S3 CPU cores.
 - Producer task pinned to Core 0: generates a sample every 100 ms.
 - Consumer task pinned to Core 1: calculates a running average and reports the sample.
 - A queue provides thread-safe data transfer between cores.
-- No shared mutable counter is accessed by both tasks; the queue copies each message.
+- The queue copies each message. The dropped-sample diagnostic counter is protected by a cross-core critical section.
 
 ## Code
 See \`DualCoreDataProcessing.ino\`.
