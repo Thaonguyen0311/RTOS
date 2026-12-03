@@ -11,6 +11,9 @@
 TaskHandle_t taskAHandle = NULL;
 TaskHandle_t taskBHandle = NULL;
 
+// Change this value to 1 or 3 to compare equal-priority and higher-priority cases.
+static constexpr UBaseType_t TASK_B_PRIORITY = 2;
+
 // --------------------------------------------------
 // Task A
 // --------------------------------------------------
@@ -93,7 +96,7 @@ void setup()
     "Task B",       // Task name
     4096,           // Stack size
     NULL,           // Parameter
-    2,              // Priority
+    TASK_B_PRIORITY, // Priority
     &taskBHandle,   // Task handle
     0               // Core 0
   );
