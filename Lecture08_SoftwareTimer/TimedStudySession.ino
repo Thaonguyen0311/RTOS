@@ -26,7 +26,7 @@ void commandTask(void *parameter) {
   for (;;) {
     while (Serial.available() > 0) {
       const char c = static_cast<char>(Serial.read());
-      if (c == '\\n' || c == '\\r') {
+      if (c == '\n' || c == '\\r') {
         command.trim();
         if (command.equalsIgnoreCase("start")) {
           if (xTimerStart(studyTimer, 0) == pdPASS)
@@ -65,7 +65,7 @@ void sessionTask(void *parameter) {
 
       if (elapsedSeconds < STUDY_DURATION_SECONDS) {
         ++elapsedSeconds;
-        Serial.printf("Study time: %02lu:%02lu\\n",
+        Serial.printf("Study time: %02lu:%02lu\n",
                       static_cast<unsigned long>(elapsedSeconds / 60),
                       static_cast<unsigned long>(elapsedSeconds % 60));
       }
