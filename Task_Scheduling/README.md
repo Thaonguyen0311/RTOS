@@ -72,9 +72,9 @@ wait 500 ms
 
 Both tasks are created as FreeRTOS tasks and run on the same ESP32 core.
 
-* Serial Task: [YOUR PRIORITY]
-* RGB LED Task: [YOUR PRIORITY]
-* Core: [YOUR CORE NUMBER]
+* Serial Task: **2**
+* RGB LED Task: **1**
+* Core: **0**
 
 ---
 
@@ -208,6 +208,8 @@ The Serial Task continues to operate because it is a separate FreeRTOS task.
 When `vTaskResume(ledTaskHandle)` is called, the LED Task becomes Ready. It does not necessarily become Running immediately because the scheduler still decides which Ready task should execute.
 
 ---
+
+**Evidence reminder:** The actual observation cells above and the three referenced screenshot files still need to be checked against a fresh run on the board. The task priorities and core assignment above are taken from the sketch in this repository.
 
 ## 8. Screenshots
 
