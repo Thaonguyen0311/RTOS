@@ -21,7 +21,11 @@
 <img width="836" height="206" alt="image" src="https://github.com/user-attachments/assets/f0d3c60e-1120-4dd7-884c-d3cd598a66ca" />
 <img width="840" height="340" alt="image" src="https://github.com/user-attachments/assets/c29295dc-3ee8-4a74-b92c-34a2078de3ef" />
 
-## 2. Questions
+## 2. Reproducing the measurements
+
+The sketch `MemoryDetective.ino` measures free heap before creating two suspended tasks and after each task has been allocated. It uses a default task stack size of 4096 bytes. To repeat the measurement with 8192-byte stacks, change `TASK_STACK_BYTES` to `8192` near the top of the sketch, upload again, and record the new values. The reported numbers depend on the board, ESP32 Arduino core, libraries, and build configuration; use the actual values printed by your board for a new report.
+
+## 3. Questions
 
 ### a. Did the free heap change when you increased the task stack size?
 
@@ -39,7 +43,7 @@ A task needs stack memory to store local variables, function call information, t
 
 Creating a FreeRTOS task uses RAM because every task needs a stack and a Task Control Block (TCB). When using dynamic allocation, FreeRTOS allocates this memory from the available heap. Therefore, creating a task reduces the amount of free heap memory.
 
-## 3. Conclusion
+## 4. Conclusion
 
 The experiment shows that increasing the task stack size from 4096 to 8192 bytes increases the amount of RAM required by each task. Therefore, the available free heap decreases.
 
