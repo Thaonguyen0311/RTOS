@@ -8,7 +8,7 @@ void fastTask(void *parameter) {
   TickType_t lastWake = xTaskGetTickCount();
 
   for (;;) {
-    Serial.printf("[FAST] tick=%lu core=%d\\n",
+    Serial.printf("[FAST] tick=%lu core=%d\n",
                   static_cast<unsigned long>(xTaskGetTickCount()),
                   xPortGetCoreID());
     vTaskDelayUntil(&lastWake, FAST_PERIOD);
@@ -20,7 +20,7 @@ void slowTask(void *parameter) {
   TickType_t lastWake = xTaskGetTickCount();
 
   for (;;) {
-    Serial.printf("[SLOW] tick=%lu core=%d\\n",
+    Serial.printf("[SLOW] tick=%lu core=%d\n",
                   static_cast<unsigned long>(xTaskGetTickCount()),
                   xPortGetCoreID());
     vTaskDelayUntil(&lastWake, SLOW_PERIOD);
