@@ -11,7 +11,7 @@ void lowPriorityTask(void *parameter) {
   for (;;) {
     ++lowPriorityCount;
     // Keep this task Ready whenever the high-priority task is blocked.
-    taskYIELD();
+    vTaskDelay(1);
   }
 }
 
