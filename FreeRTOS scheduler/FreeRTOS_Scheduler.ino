@@ -39,6 +39,9 @@ void taskA(void *parameter)
       {
       }
     }
+
+    // Give the idle task and other lower-priority work CPU time between messages.
+    vTaskDelay(pdMS_TO_TICKS(50));
   }
 }
 
