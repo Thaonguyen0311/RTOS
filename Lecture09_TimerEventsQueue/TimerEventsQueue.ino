@@ -37,7 +37,7 @@ void eventConsumerTask(void *parameter) {
 
   for (;;) {
     if (xQueueReceive(eventQueue, &event, portMAX_DELAY) == pdTRUE) {
-      Serial.printf("Timer event #%lu at %lu us | dropped=%lu\\n",
+      Serial.printf("Timer event #%lu at %lu us | dropped=%lu\n",
                     static_cast<unsigned long>(event.sequence),
                     static_cast<unsigned long>(event.timestampUs),
                     static_cast<unsigned long>(droppedEvents));
