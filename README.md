@@ -14,6 +14,7 @@ This repository documents my practical work for **Real Time Systems (EFS8050), S
 | Folder | Topic | Current contents |
 |---|---|---|
 | Lecture 1 - ESP32 Starter/ | First ESP32-S3 upload | Blink sketch and setup/evidence checklist |
+| Lecture 2 - ESP32 RGB LED Lab/ | RGB LED and FreeRTOS tasks | Onboard RGB LED, task priorities, queue communication |
 | Lecture 2 - First FreeRTOS Project/ | Tasks, timing, priorities, task states | Two periodic tasks and explanation |
 | Lecture 3 - Scheduler/ | Scheduler and preemption investigation | Priority experiment, code, observations |
 | Lecture 3 - Task Control/ | Task control and independent activities | Task suspend/resume and serial commands |
@@ -22,7 +23,7 @@ This repository documents my practical work for **Real Time Systems (EFS8050), S
 | Lecture 6 - Mutex Challenge/ | Protecting a task parameter | Mutex sketch and discussion |
 | Lecture 7 - Semaphores/ | Sharing a buffer with semaphores | Counting semaphores, mutex, producer/consumer |
 | Lecture 8 - Software Timer/ | Timed study session | FreeRTOS software timer and command handling |
-| Lecture09_TimerEventsLecture 5 - Queue/ | Timer events in a queue | Hardware timer ISR and queue consumer |
+| Lecture 9 - Timer Events Queue/ | Timer events in a queue | Hardware timer ISR and queue consumer |
 | Lecture 10 - Deadlock/ | Deadlock | Reproducible circular-wait demo with timeout recovery |
 | Lecture 10 - Starvation/ | Starvation | Bounded CPU starvation demonstration |
 | Lecture 11 - Priority Inversion/ | Priority inversion | Mutex vs binary semaphore comparison |
@@ -34,7 +35,7 @@ This repository documents my practical work for **Real Time Systems (EFS8050), S
 
 Open the folder containing the required .ino file in Arduino IDE, or open LED Pattern Control Panel/ as a PlatformIO project. Check the board profile, serial port, USB CDC setting, and ESP32 Arduino core version before uploading.
 
-Most exercises are written for an ESP32-S3. The hardware timer example in Lecture09_TimerEventsLecture 5 - Queue/ uses the ESP32 Arduino core 3.x timer API. Review the notes in that folder if using core 2.x.
+Most exercises are written for an ESP32-S3. The hardware timer example in Lecture 9 - Timer Events Queue/ uses the ESP32 Arduino core 3.x timer API. Review the notes in that folder if using core 2.x.
 
 ## Evidence and academic integrity
 
