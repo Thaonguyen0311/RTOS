@@ -11,7 +11,16 @@ struct SensorSample {
 };
 
 static QueueHandle_t sampleQueue;
-static volatile uint32_t droppedSamples = 0;
+static uint32_t droppedSamples = 0;
+static portMUX_TYPE statsMux = portMUX_INITIALIZER_UNLOCKED;
+
+uint32_t getDroppedSamples() {
+  uint32_t value;
+  portENTER_CRITICAL(&statsMux);
+  value = droppedSamples;
+  portEXIT_CRITICAL(&statsMux);
+  return value;
+}
 
 void acquisitionTask(void *parameter) {
   (void)parameter;
@@ -25,7 +34,9 @@ void acquisitionTask(void *parameter) {
     sample.value = 25.0f + 5.0f * sinf(static_cast<float>(sample.sequence) * 0.1f);
 
     if (xQueueSend(sampleQueue, &sample, 0) != pdPASS) {
+      portENTER_CRITICAL(&statsMux);
       ++droppedSamples;
+      portEXIT_CRITICAL(&statsMux);
     }
     vTaskDelayUntil(&lastWake, pdMS_TO_TICKS(100));
   }
@@ -46,7 +57,7 @@ void processingTask(void *parameter) {
                     sample.value,
                     runningAverage,
                     xPortGetCoreID(),
-                    static_cast<unsigned long>(droppedSamples));
+                    static_cast<unsigned long>(getDroppedSamples()));
     }
   }
 }
